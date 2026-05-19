@@ -11,6 +11,7 @@ Quickstart Factory connects your AI coding assistant (Claude, Cursor, Gemini, or
 - **Groom the backlog** — readiness scoring, prioritization, coverage analysis
 - **Write blog posts** — generate drafts for completed quickstarts
 - **Identify gaps** — find missing industries, technologies, or use cases
+- **Create quickstart READMEs** — generate or replace a quickstart repo’s README from the implementation (catalog structure, deploy-focused)
 
 ## How it works
 
@@ -59,6 +60,7 @@ The assistant will automatically sync skills on first run — no manual setup ne
 | **pipeline-grooming** | AI-assisted backlog grooming with readiness scoring, industry/technology coverage analysis, and prioritization recommendations. |
 | **blog-writer** | Generate blog post drafts for completed quickstarts using standard templates and messaging guidelines. |
 | **quickstart-identifier** | Gap analysis comparing the current backlog against industry trends and technology adoption targets. |
+| **quickstart-create-readme** | Read the implementation and create or replace `README.md` using the standard quickstart structure (requirements, deploy, architecture). |
 
 ## CLI usage
 
@@ -107,6 +109,7 @@ core/
     pipeline-grooming/  ← Backlog grooming
     blog-writer/        ← Blog post generation
     quickstart-identifier/ ← Gap analysis
+    quickstart-create-readme/ ← Create or replace quickstart README from code
   scripts/
     sync-clients.sh     ← Sync skills to AI clients
 data/                   ← Generated output (gitignored)
