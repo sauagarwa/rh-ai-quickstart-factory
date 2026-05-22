@@ -48,7 +48,7 @@ Claude presents the backlog dashboard: open issue count, breakdown by label and 
 
 ## 6. Query issues by author
 
-Ask for issues by a specific user. Claude runs `gh-backlog-reader --author <username>` and presents the results as a table.
+Ask for issues by a specific user. Claude runs `rh-qs-gh-backlog-reader --author <username>` and presents the results as a table.
 
 ![Query by user](07-query-by-user.png)
 
@@ -64,7 +64,7 @@ The matching issues are displayed with issue number, title, labels, author, assi
 
 ## 8. Drill into an issue
 
-Ask for details on a specific issue. Claude runs `gh-backlog-reader --issue <N>` which fetches the full description, all comments, and automatically extracts linked repositories.
+Ask for details on a specific issue. Claude runs `rh-qs-gh-backlog-reader --issue <N>` which fetches the full description, all comments, and automatically extracts linked repositories.
 
 ![Issue details](09-issue-details.png)
 
@@ -80,7 +80,7 @@ The issue comments contain a link to the implementation repository. Claude surfa
 
 ## 10. Reading the implementation
 
-When asked to write a blog post, Claude reads the `blog-writer` skill guidelines, fetches the linked repo's README via the GitHub API, and gathers the full technical context before drafting.
+When asked to write a blog post, Claude reads the `rh-qs-blog-writer` skill guidelines, fetches the linked repo's README via the GitHub API, and gathers the full technical context before drafting.
 
 ![Reading implementation](11-reading-implementation.png)
 

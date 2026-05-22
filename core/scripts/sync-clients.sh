@@ -15,13 +15,13 @@ for client in "${CLIENTS[@]}"; do
     [ -L "$link" ] && rm -f "$link"
   done
 
-  # Link each skill
-  for skill_dir in "$SKILLS_DIR"/*/; do
-    [ -f "$skill_dir/SKILL.md" ] || continue
-    name="$(basename "$skill_dir")"
-    ln -s "$skill_dir" "$target/$name"
+  # Link each skill (category/<skill-name>/SKILL.md)
+  while IFS= read -r -d '' skill_md; do
+    skill_dir=$(dirname "$skill_md")
+    name=$(basename "$skill_dir")
+    ln -sf "$skill_dir" "$target/$name"
     echo "  ✓ $client/skills/$name"
-  done
+  done < <(find "$SKILLS_DIR" -name SKILL.md -print0)
 done
 
 echo "✅ Sync complete."
