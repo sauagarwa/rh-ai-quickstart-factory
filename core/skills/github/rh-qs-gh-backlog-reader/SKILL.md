@@ -1,19 +1,24 @@
 ---
 name: rh-qs-gh-backlog-reader
-description: Read and display AI Quickstart backlog from GitHub issues. Use when viewing the backlog, filtering issues, generating summaries, or checking issue details.
+description: Read, filter, and summarize the AI Quickstart backlog from GitHub issues. Use when viewing the backlog, searching issues, checking details, or generating summaries.
 ---
 
 # rh-qs-gh-backlog-reader
 
 ## Purpose
 
-Read and display the AI Quickstart backlog directly from GitHub issues in `rh-ai-quickstart/ai-quickstart-contrib`. Supports filtering, summarization, detail view, and JSON export.
+Read and display AI Quickstart backlog from GitHub issues in `rh-ai-quickstart/ai-quickstart-contrib`.
 
-## Data Source
+## When to use
 
-**GitHub Issues:** https://github.com/rh-ai-quickstart/ai-quickstart-contrib/issues
+- User asks to see the backlog, list issues, or check status
+- Need issue details (comments, linked repos) for another skill
+- Filtering by label, author, assignee, or search term
 
-This is the single source of truth for the quickstart backlog.
+## Requirements
+
+- `gh` CLI installed and authenticated (`gh auth status`)
+- Python 3
 
 ## Usage
 
@@ -23,56 +28,40 @@ python3 core/skills/github/rh-qs-gh-backlog-reader/scripts/read_backlog.py [opti
 
 ### Flags
 
-| Flag | Description | Example |
-|------|-------------|---------|
-| `--issue` | View a single issue with comments and linked repos | `--issue 39` |
-| `--label` | Filter by GitHub label | `--label quickstart_suggestion` |
-| `--state` | Issue state: open, closed, all | `--state all` |
-| `--assignee` | Filter by GitHub username | `--assignee ccamacho` |
-| `--author` | Filter by issue author/creator | `--author ccamacho` |
-| `--search` | Free-text search in titles/bodies | `--search "Financial"` |
-| `--limit` | Max issues to fetch (default: 100) | `--limit 50` |
-| `--summary` | Output summary stats (by label, assignee) | `--summary` |
-| `--detail` | Show full issue details including body | `--detail` |
-| `--json` | Output as JSON | `--json` |
+| Flag | Description |
+|------|-------------|
+| `--summary` | Show backlog summary (counts by label, assignee) |
+| `--issue N` | Show single issue with comments and linked repos |
+| `--search "keyword"` | Search issue titles and bodies |
+| `--label NAME` | Filter by label (Acknowledged, quickstart_suggestion, kickstart_request) |
+| `--author USER` | Filter by issue author |
+| `--assignee USER` | Filter by assignee |
+| `--state STATE` | open (default) or closed |
+| `--detail` | Show full details for all issues |
 
 ### Examples
 
 ```bash
-# All open issues (markdown table)
-python3 core/skills/github/rh-qs-gh-backlog-reader/scripts/read_backlog.py
-
-# View single issue with comments + linked repos
-python3 core/skills/github/rh-qs-gh-backlog-reader/scripts/read_backlog.py --issue 39
-
-# Summary stats
+# Backlog summary
 python3 core/skills/github/rh-qs-gh-backlog-reader/scripts/read_backlog.py --summary
 
-# Filter by label
-python3 core/skills/github/rh-qs-gh-backlog-reader/scripts/read_backlog.py --label quickstart_suggestion
+# Single issue with comments
+python3 core/skills/github/rh-qs-gh-backlog-reader/scripts/read_backlog.py --issue 39
 
-# Issues by a specific author
-python3 core/skills/github/rh-qs-gh-backlog-reader/scripts/read_backlog.py --author ccamacho
-
-# Search for specific topics
+# Search
 python3 core/skills/github/rh-qs-gh-backlog-reader/scripts/read_backlog.py --search "Financial Services"
 
-# Full details for a specific assignee
-python3 core/skills/github/rh-qs-gh-backlog-reader/scripts/read_backlog.py --assignee ccamacho --detail
+# Completed quickstarts
+python3 core/skills/github/rh-qs-gh-backlog-reader/scripts/read_backlog.py --state closed
 
-# All issues (open + closed) as JSON
-python3 core/skills/github/rh-qs-gh-backlog-reader/scripts/read_backlog.py --state all --json
+# Filter by label
+python3 core/skills/github/rh-qs-gh-backlog-reader/scripts/read_backlog.py --label Acknowledged
 ```
 
-### Single-Issue View
+## Labels
 
-When using `--issue <number>`, the output includes:
-- Full issue description
-- All comments (with author and date)
-- **Linked Repositories** — automatically extracted from the issue body and comments
-
-This is useful for identifying issues that have implementations in progress and are candidates for blog posts.
-
-## Requirements
-
-- `gh` CLI installed and authenticated (`gh auth status`)
+| Label | Meaning |
+|-------|---------|
+| `quickstart_suggestion` | A proposed quickstart idea |
+| `Acknowledged` | Reviewed and accepted by the team |
+| `kickstart_request` | External request for a quickstart |

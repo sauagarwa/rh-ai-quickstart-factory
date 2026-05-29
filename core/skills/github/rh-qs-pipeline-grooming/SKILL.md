@@ -1,57 +1,76 @@
 ---
 name: rh-qs-pipeline-grooming
-description: Groom, prioritize, and categorize the AI Quickstarts backlog. Use when preparing backlog for sprint planning or reporting on pipeline health.
+description: Groom, prioritize, and categorize the AI Quickstarts backlog with readiness scoring. Use when preparing the backlog for sprint planning or assessing pipeline health.
 ---
 
 # rh-qs-pipeline-grooming
 
 ## Purpose
 
-Groom, prioritize, and categorize the AI Quickstarts backlog. Ensures consistent readiness, industry/technology coverage, and clear progression from Idea → In Progress → Done.
+AI-assisted backlog grooming: score issues against a readiness rubric, identify gaps in industry/technology coverage, and produce prioritized recommendations.
 
-## Grooming Checklist
+## When to use
 
-Use this checklist per quickstart item:
+- User asks to "groom the backlog", "prioritize", or "categorize"
+- Periodic pipeline health check
+- Sprint planning preparation
 
-- [ ] **Business outcome** documented (why this quickstart matters)
-- [ ] **Owner** assigned or proposed
-- [ ] **Scope** clear (what's in/out for v1)
-- [ ] **Technology** tagged (RHOAI, Llama Stack, MCP, etc.)
-- [ ] **Industry** tagged if applicable (Financial Services, Healthcare, Retail, etc.)
-- [ ] **Dependencies** identified
-- [ ] **Readiness** scored using rubric (see references)
+## Workflow
 
-## Categorization
+### 1. Fetch the backlog
 
-**By Readiness:** Idea → In Progress → Done (gates in `references/grooming-criteria.md`)
+```bash
+python3 core/skills/github/rh-qs-gh-backlog-reader/scripts/read_backlog.py --detail
+```
 
-**By Industry:** Financial Services, Healthcare, Retail, IT Ops, Manufacturing, Public Sector, Telecom, Energy
+### 2. Score each issue
 
-**By Technology:** RHOAI, Llama Stack, MCP, LangGraph, vLLM, Vision Models, etc.
+Apply the readiness rubric from [grooming-criteria.md](./references/grooming-criteria.md):
 
-## Report Template
+| Criterion | Weight | Score (0-3) |
+|-----------|--------|-------------|
+| Business outcome clarity | 25% | How well-defined is the value? |
+| Technical feasibility | 20% | Can this be built with current platform? |
+| Platform alignment | 20% | Does it showcase Red Hat AI/OpenShift AI? |
+| Resource availability | 15% | Do we have skills/capacity? |
+| Market demand | 10% | External interest (kickstart_requests)? |
+| Uniqueness | 10% | Not duplicated by existing quickstarts? |
 
-When producing a grooming report:
+### 3. Identify gaps
+
+Compare against target coverage:
+
+**Industry targets:** Healthcare, Financial Services, Manufacturing, Supply Chain, Retail, Government, Energy, Telecommunications
+
+**Technology targets:** RAG, Agents, Classification, Generation, Vision, Embeddings, Fine-tuning, Safety/Guardrails
+
+### 4. Produce report
+
+Save to `data/reports/grooming-<date>.md`:
 
 ```markdown
-# Pipeline Grooming Report — [Date]
+# Backlog Grooming Report — <date>
 
 ## Summary
-- Total: X | Idea: Y | In Progress: Z | Done: W
+- Total open issues: X
+- Ready to build (score ≥ 2.0): X
+- Needs refinement (1.0-1.9): X
+- Not ready (< 1.0): X
 
-## Readiness Gaps
-[List items missing gates for next stage]
+## Top Priority (ready to build)
+| # | Issue | Score | Industry | Technology |
+|---|-------|-------|----------|-----------|
+| 1 | ... | 2.8 | ... | ... |
 
-## Coverage
-- Industry: [table or list]
-- Technology: [table or list]
+## Coverage Gaps
+- Industries not represented: ...
+- Technologies not represented: ...
 
 ## Recommendations
-1. [Prioritization suggestion]
-2. [Gap to address]
+1. ...
+2. ...
 ```
 
 ## References
 
-- **Scoring and gates:** [references/grooming-criteria.md](references/grooming-criteria.md)
-- **Backlog data:** Use `rh-qs-gh-backlog-reader` to fetch and filter issues from the GitHub backlog
+- [Grooming criteria rubric](./references/grooming-criteria.md)

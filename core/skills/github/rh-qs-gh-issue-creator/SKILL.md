@@ -1,24 +1,24 @@
 ---
 name: rh-qs-gh-issue-creator
-description: Create GitHub issues in rh-ai-quickstart/ai-quickstart-contrib. Use when adding new quickstart suggestions to the backlog.
+description: Create new quickstart suggestion issues in the rh-ai-quickstart/ai-quickstart-contrib backlog. Use when adding new ideas to the backlog.
 ---
 
 # rh-qs-gh-issue-creator
 
 ## Purpose
 
-Create GitHub issues in `rh-ai-quickstart/ai-quickstart-contrib` following the `[Quickstart suggestion]` template. Uses `gh` CLI.
+Create `[Quickstart suggestion]` issues in the GitHub backlog with proper metadata and duplicate detection.
 
-## Title Format
+## When to use
 
-```
-[Quickstart suggestion]: {name}
-```
+- User wants to add a new quickstart idea to the backlog
+- User says "create issue", "add to backlog", or "suggest quickstart"
+- After rh-qs-discovery produces a PRD (capture it as a backlog issue)
 
-## Defaults
+## Requirements
 
-- **Repo:** `rh-ai-quickstart/ai-quickstart-contrib`
-- **Label:** `quickstart_suggestion`
+- `gh` CLI installed and authenticated
+- Python 3
 
 ## Usage
 
@@ -28,36 +28,35 @@ python3 core/skills/github/rh-qs-gh-issue-creator/scripts/create_issues.py [opti
 
 ### Flags
 
-| Flag | Description | Example |
-|------|-------------|---------|
-| `--name` | Quickstart name (required) | `--name "GraphRAG"` |
-| `--description` | Description of the quickstart | `--description "Graph-based RAG pipeline"` |
-| `--owner` | Owner(s) | `--owner "Carlos Camacho"` |
-| `--technology` | Technology tags | `--technology "Llama Stack, MCP"` |
-| `--industry` | Target industry | `--industry "Financial Services"` |
-| `--repo` | Override repo | `--repo org/repo` |
-| `--label` | Override label | `--label my_label` |
-| `--dry-run` | Preview without creating | `--dry-run` |
+| Flag | Description |
+|------|-------------|
+| `--name` | Quickstart name (required) |
+| `--description` | Description of the quickstart |
+| `--technology` | Key technologies (comma-separated) |
+| `--industry` | Target industry |
+| `--dry-run` | Preview without creating |
 
 ### Examples
 
 ```bash
-# Preview what would be created
-python3 scripts/create_issues.py --name "GraphRAG" --dry-run
+# Always dry-run first
+python3 core/skills/github/rh-qs-gh-issue-creator/scripts/create_issues.py \
+  --name "Mortgage Application Processing" \
+  --description "AI-assisted mortgage document processing with RAG" \
+  --technology "Llama Stack, pgvector, FastAPI" \
+  --industry "Financial Services" \
+  --dry-run
 
-# Create with full metadata
-python3 scripts/create_issues.py \
-  --name "Loan Origination" \
-  --description "AI-powered loan processing pipeline" \
-  --owner "Saurabh Agarwal" \
-  --technology "Llama Stack" \
+# Create for real
+python3 core/skills/github/rh-qs-gh-issue-creator/scripts/create_issues.py \
+  --name "Mortgage Application Processing" \
+  --description "AI-assisted mortgage document processing with RAG" \
+  --technology "Llama Stack, pgvector, FastAPI" \
   --industry "Financial Services"
 ```
 
-### Duplicate Detection
+## Safety
 
-The script searches existing open issues for matching names. If a duplicate is found, it skips creation and reports it.
-
-## Requirements
-
-- `gh` CLI installed and authenticated
+- Always run with `--dry-run` first and show the user what will be created
+- Script checks for duplicate titles before creating
+- Never create issues without user confirmation
